@@ -1,93 +1,91 @@
 # Customer Shopping Behavior Analysis
 
-This project analyzes customer shopping behavior using transactional data from **3,900 purchases** across multiple product categories. The goal is to uncover insights into **spending patterns, customer segments, product preferences, and subscription behavior** to support better business decisions. :contentReference[oaicite:0]{index=0}
+This project analyzes customer shopping behavior using transactional data from **3,900 purchases** across multiple product categories. The goal is to uncover insights into **spending patterns, customer segments, product preferences, and subscription behavior** to support better business decisions.
 
 ---
 
 ## Project Highlights
-- **Dataset size:** 3,900 rows × 18 columns :contentReference[oaicite:1]{index=1}  
-- **Missing values:** 37 missing values in `review_rating` :contentReference[oaicite:2]{index=2}  
-- **Work done:**
+- **Dataset size:** 3,900 rows × 18 columns  
+- **Missing values:** 37 missing values in `review_rating`  
+- **Work completed:**
   - Python data cleaning + feature engineering
   - SQL business analysis (10 key questions)
-  - Power BI interactive dashboard :contentReference[oaicite:3]{index=3}  
+  - Power BI interactive dashboard
 
 ---
 
 ## Dataset Summary
 The dataset includes:
-- **Customer demographics:** age, gender, location, subscription status :contentReference[oaicite:4]{index=4}  
-- **Purchase details:** item purchased, category, purchase amount, season, size, color :contentReference[oaicite:5]{index=5}  
-- **Shopping behavior:** discount applied, promo code usage, previous purchases, frequency, review rating, shipping type :contentReference[oaicite:6]{index=6}  
+- **Customer demographics:** age, gender, location, subscription status  
+- **Purchase details:** item purchased, category, purchase amount, season, size, color  
+- **Shopping behavior:** discount applied, previous purchases, purchase frequency, review rating, shipping type  
 
 ---
 
 ## Tools & Technologies
-- **Python:** pandas (EDA, cleaning, feature engineering) :contentReference[oaicite:7]{index=7}  
-- **SQL:** business queries for insights (revenue, segments, product ranking, etc.) :contentReference[oaicite:8]{index=8}  
-- **Power BI:** interactive dashboard for KPI visualization :contentReference[oaicite:9]{index=9}  
+- **Python:** pandas (EDA, cleaning, feature engineering)
+- **SQL:** analytical queries (revenue, segments, product ranking, etc.)
+- **Power BI:** interactive dashboard (KPIs + visuals)
 
 ---
 
 ## Data Cleaning & Feature Engineering (Python)
-Main steps performed:
-- Checked structure and summary stats (`info()`, `describe()`) :contentReference[oaicite:10]{index=10}  
-- **Handled missing values:** imputed missing `review_rating` using **median rating per product category** :contentReference[oaicite:11]{index=11}  
-- Renamed columns to **snake_case** :contentReference[oaicite:12]{index=12}  
+Key steps performed:
+- Checked structure and summary stats (`info()`, `describe()`)
+- **Handled missing values:** filled missing `review_rating` using **median rating per product category**
+- Renamed columns to **snake_case**
 - Feature engineering:
-  - `age_group` created by binning ages :contentReference[oaicite:13]{index=13}  
-  - `purchase_frequency_days` created from purchase behavior :contentReference[oaicite:14]{index=14}  
+  - `age_group` created by binning ages
+  - `purchase_frequency_days` created from purchase behavior
 - Removed redundancy:
-  - Verified `discount_applied` vs `promo_code_used`; **dropped `promo_code_used`** :contentReference[oaicite:15]{index=15}  
-- Loaded cleaned data into a database for SQL analysis :contentReference[oaicite:16]{index=16}  
+  - Verified `discount_applied` vs `promo_code_used` and **dropped `promo_code_used`**
+- Prepared the cleaned dataset for SQL analysis
 
 ---
 
 ## SQL Analysis (Business Questions)
-The SQL analysis answers key questions such as:
-1. **Revenue by gender** :contentReference[oaicite:17]{index=17}  
-2. **High-spending discount users** (discounted purchases above average spend) :contentReference[oaicite:18]{index=18}  
-3. **Top 5 products by average rating** :contentReference[oaicite:19]{index=19}  
-4. **Standard vs Express shipping** average spend comparison :contentReference[oaicite:20]{index=20}  
-5. **Subscribers vs non-subscribers** (avg spend + total revenue) :contentReference[oaicite:21]{index=21}  
-6. **Most discount-dependent products** (top 5 by discounted purchase %) :contentReference[oaicite:22]{index=22}  
-7. **Customer segmentation:** New / Returning / Loyal :contentReference[oaicite:23]{index=23}  
-8. **Top 3 products per category** :contentReference[oaicite:24]{index=24}  
-9. **Repeat buyers & subscriptions** (>5 purchases vs subscription likelihood) :contentReference[oaicite:25]{index=25}  
-10. **Revenue by age group** :contentReference[oaicite:26]{index=26}  
+The SQL analysis answers questions such as:
+1. Revenue by gender  
+2. High-spending discount users (discounted purchases above average spend)  
+3. Top 5 products by average rating  
+4. Standard vs Express shipping average spend comparison  
+5. Subscribers vs non-subscribers (avg spend + total revenue)  
+6. Most discount-dependent products (top 5 by discounted purchase %)  
+7. Customer segmentation: New / Returning / Loyal  
+8. Top 3 products per category  
+9. Repeat buyers & subscriptions (>5 purchases vs subscription likelihood)  
+10. Revenue by age group  
 
 ---
 
 ## Power BI Dashboard
-An interactive dashboard was created to visualize:
+The dashboard visualizes:
 - Total customers
 - Average purchase amount
 - Average review rating
 - Subscription split
-- Revenue and sales breakdowns by category and age group :contentReference[oaicite:27]{index=27}  
+- Revenue and sales breakdowns by category and age group
 
 ---
 
 ## Business Recommendations
-Key recommendations from the analysis:
-- **Boost subscriptions:** subscribers are ~27%; improve benefits to increase value :contentReference[oaicite:28]{index=28}  
-- **Loyalty program:** most customers fall into the “Loyal” segment (~93%); retention matters :contentReference[oaicite:29]{index=29}  
-- **Smarter discount policy:** discounts are frequent (~43%); use targeting/thresholds to protect margin :contentReference[oaicite:30]{index=30}  
-- **Hero product positioning:** clothing is the top revenue category; bundle to raise AOV :contentReference[oaicite:31]{index=31}  
-- **Target high-value groups:** express-shipping buyers spend more; tailor campaigns to high-value ages :contentReference[oaicite:32]{index=32}  
+- **Boost subscriptions:** improve benefits to increase subscription value  
+- **Loyalty strategy:** retention matters most (large loyal segment)  
+- **Smarter discounts:** use targeting/thresholds to protect margin  
+- **Promote hero category:** clothing is the top revenue category; consider bundles to raise AOV  
+- **Target high-value groups:** express-shipping customers spend more; tailor campaigns accordingly  
 
 ---
 
 ## Repository Structure
-
-Customer-behavior-analysis/
-│── data_cleaning_modeling.ipynb # Python cleaning + analysis notebook
-│── customer_shopping_behavior.csv # Dataset
-│── customer_behavior_power_bi.pbix # Power BI dashboard
-│── Customer_behavior_pdf.pdf # Report (PDF)
-│── Customer_behavior_word.docx # Report (Word)
-└── README.md # Project documentation
-
+```text
+.
+├── data_cleaning_modeling.ipynb          # Python notebook (cleaning + analysis)
+├── customer_shopping_behavior.csv        # Dataset
+├── customer_behavior_power_bi.pbix       # Power BI dashboard
+├── Customer_behavior_pdf.pdf             # Report (PDF)
+├── Customer_behavior_word.docx           # Report (Word)
+└── README.md                             # Project documentation
 
 ---
 
@@ -99,12 +97,9 @@ Customer-behavior-analysis/
 ---
 
 ## Notes
-- If you want to view the dashboard without Power BI editing, check the report PDF for visuals. :contentReference[oaicite:33]{index=33}  
+- If you want to view the dashboard without Power BI editing, check the report PDF for visuals.   
 
 ---
 
 ## Author
 - Oshadha
-
-
-
